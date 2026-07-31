@@ -1,25 +1,66 @@
 @import "tailwindcss";
 
+/* Enable class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- Light Theme ---------- */
 :root {
-  --surface:#FBE4D8;
-  --accent:#DFB6B2;
-  --brand:#854F6C;
-  --ink:#1F1216;
-  --muted:#6B5560;
+  --background: #f8f9fa;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --brand: #15803d;
 }
 
-body{
-    background:var(--surface);
-    color:var(--ink);
-    font-family:Inter,sans-serif;
+/* ---------- Dark Theme ---------- */
+.dark {
+  --background: #081712;
+  --surface: #0b1f17;
+  --card: #163328;
+  --text: #ffffff;
+  --muted: #9ca3af;
+  --border: #2e5a49;
+  --brand: #4ade80;
 }
 
-.card{
-    @apply rounded-3xl p-6 shadow-lg;
-    background:white;
+/* ---------- Base ---------- */
+html,
+body {
+  min-height: 100%;
 }
 
-.brand{
-    color:var(--brand);
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ---------- Reusable Card ---------- */
+.card {
+  @apply rounded-3xl p-6 shadow-lg border;
+  background: var(--card);
+  border-color: var(--border);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  color: var(--brand);
+}
+
+/* ---------- Links ---------- */
+a {
+  transition: color 0.2s ease;
+}
+
+/* ---------- Selection ---------- */
+::selection {
+  background: var(--brand);
+  color: white;
 }

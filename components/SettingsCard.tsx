@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useTheme } from "next-themes";
 
 import {
   getPreferences,
@@ -10,19 +11,16 @@ import {
 import { UserPreferences } from "@/types/preferences";
 
 export default function SettingsCard() {
-  const [preferences, setPreferences] =
-    useState<UserPreferences | null>(null);
+  const { theme, setTheme } = useTheme();
 
-  useEffect(() => {
-    setPreferences(getPreferences());
-  }, []);
+  const [preferences, setPreferences] = useState<UserPreferences>(() =>
+    getPreferences()
+  );
 
   function updatePreference<K extends keyof UserPreferences>(
     key: K,
     value: UserPreferences[K]
   ) {
-    if (!preferences) return;
-
     const updated: UserPreferences = {
       ...preferences,
       [key]: value,
@@ -30,25 +28,22 @@ export default function SettingsCard() {
 
     setPreferences(updated);
     savePreferences(updated);
-  }
 
-  if (!preferences) {
-    return (
-      <section className="rounded-3xl border border-[#2E5A49] bg-[#163328] p-8 text-white">
-        Loading settings...
-      </section>
-    );
+    // Actually switch the website theme
+    if (key === "theme") {
+      setTheme(value as "light" | "dark" | "system");
+    }
   }
 
   const active =
-    "rounded-lg bg-[#3FA34D] px-4 py-2 text-white transition";
+    "rounded-xl bg-green-600 px-4 py-2 text-white transition";
 
   const inactive =
-    "rounded-lg bg-[#214638] px-4 py-2 text-gray-300 hover:bg-[#2E5A49] transition";
+    "rounded-xl border border-[#2E5A49] bg-[#214638] px-4 py-2 text-gray-300 transition hover:bg-[#2E5A49]";
 
   return (
-    <section className="rounded-3xl border border-[#2E5A49] bg-[#163328] p-8 shadow-xl">
-      <h2 className="mb-8 text-3xl font-bold text-white">
+    <section className="rounded-3xl border border-gray-200 bg-white p-8 shadow-xl transition-colors dark:border-[#2E5A49] dark:bg-[#163328]">
+      <h2 className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">
         Settings
       </h2>
 
@@ -57,7 +52,7 @@ export default function SettingsCard() {
         {/* Temperature */}
 
         <div className="flex items-center justify-between">
-          <span className="text-gray-300">
+          <span className="text-gray-700 dark:text-gray-300">
             Temperature
           </span>
 
@@ -93,7 +88,7 @@ export default function SettingsCard() {
         {/* Wind */}
 
         <div className="flex items-center justify-between">
-          <span className="text-gray-300">
+          <span className="text-gray-700 dark:text-gray-300">
             Wind Speed
           </span>
 
@@ -129,7 +124,7 @@ export default function SettingsCard() {
         {/* Time */}
 
         <div className="flex items-center justify-between">
-          <span className="text-gray-300">
+          <span className="text-gray-700 dark:text-gray-300">
             Time Format
           </span>
 
@@ -165,7 +160,7 @@ export default function SettingsCard() {
         {/* Theme */}
 
         <div className="flex items-center justify-between">
-          <span className="text-gray-300">
+          <span className="text-gray-700 dark:text-gray-300">
             Theme
           </span>
 
@@ -176,7 +171,7 @@ export default function SettingsCard() {
                 updatePreference("theme", "dark")
               }
               className={
-                preferences.theme === "dark"
+                theme === "dark"
                   ? active
                   : inactive
               }
@@ -189,7 +184,7 @@ export default function SettingsCard() {
                 updatePreference("theme", "light")
               }
               className={
-                preferences.theme === "light"
+                theme === "light"
                   ? active
                   : inactive
               }
@@ -202,7 +197,7 @@ export default function SettingsCard() {
                 updatePreference("theme", "system")
               }
               className={
-                preferences.theme === "system"
+                theme === "system"
                   ? active
                   : inactive
               }
